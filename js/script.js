@@ -46,7 +46,7 @@ request.onsuccess=(e)=>{
 function createNewDeck(size){
     const deckName = size === 'J' ? 'Japanese' : 'Standard';
     const textColor = size === 'J' ? '#dc3545' : '#007bff';
-    document.getElementById('deck-type').innerHTML = `🎴 Deck: <span style="color:${textColor};">${deckName}</span>`;    
+    document.getElementById('deck-type').innerHTML = `Deck: <span style="color:${textColor};">${deckName}</span>`;    
     
     // Khởi tạo dữ liệu bộ bài mới
     currentDeck={
@@ -66,8 +66,6 @@ function createNewDeck(size){
         };
     }
     
-    const stats=document.getElementById('deck-stats');
-    stats.innerHTML = `Total Cards: <span>${totalCards}</span>`;
     renderGrid();
 }
 
@@ -103,30 +101,23 @@ function loadDeckList(){
             decks.forEach(deck=>{
                 const item=document.createElement('div');
                 item.className='deck-item';
+                if(deck.size==='J'||deck.type==='J') item.classList.add('jp');
                 
                 const isJapanese=deck.size==='J'||deck.type==='J';
                 const symbol=deck.size==='J'?'Japanese':'Standard';
-                const textColor=isJapanese?'#dc3545':'#007bff';
-                const bgColor=isJapanese?'#f8d7da':'#e7f1ff';
                 const cardCount=deck.cards?deck.cards.reduce((sum,c)=>sum+c.quantity,0):0;
                 
                 item.innerHTML=`
-                    <div style="margin-bottom: 10px;">
-                        <h3 style="margin:0 0 10px 0;font-size:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-                            ${deck.name||'Unnamed Deck'}
-                        </h3>
-                        <span style="font-size:12px;color:${textColor};background:${bgColor};padding:4px 8px;border-radius:12px;font-weight:bold;">
-                            ${symbol}
-                        </span>
-                        <span style="font-size: 13px; margin-left: 10px; font-weight: 700; color: var(--text);">
-                            🎴 <span style="color: #007bff;">${cardCount}</span> Cards
-                        </span>
+                    <div>
+                        <h3>${deck.name||'Unnamed Deck'}</h3>
+                        <span class="badge">${symbol}</span>
+                        <span class="card-total">Total Cards: ${cardCount}</span>
                     </div>
                     <div class="actions">
                         <button class="btn-secondary" onclick="copyDeck('${deck.id}')">Copy</button>
-                        <button class="btn-changed" onclick="editDeck('${deck.id}')">Edit</button>
+                        <button class="btn-secondary" onclick="editDeck('${deck.id}')">Edit</button>
                         <button class="btn-danger" onclick="deleteDeck('${deck.id}')">Delete</button>
-                        <button class="btn-success" onclick="printFromList('${deck.id}')">Print</button>
+                        <button class="btn-primary" onclick="printFromList('${deck.id}')">Print</button>
                     </div>
                 `;
                 grid.appendChild(item);
@@ -142,7 +133,7 @@ function editDeck(id){
         isChanged = false;
         const deckName = currentDeck.size === 'J' ? 'Japanese' : 'Standard';
         const textColor = currentDeck.size === 'J' ? '#dc3545' : '#007bff';
-        document.getElementById('deck-type').innerHTML = `🎴 Deck: <span style="color:${textColor};">${deckName}</span>`;      
+        document.getElementById('deck-type').innerHTML = `Deck: <span style="color:${textColor};">${deckName}</span>`;      
         document.getElementById('deck-name-input').value = currentDeck.name || "";
         document.getElementById('deck-name-input').oninput = function(e){
             currentDeck.name = e.target.value;
@@ -209,12 +200,12 @@ function renderGrid(){
                 <label>No.</label>
                 <input type="number" min="1" value="${card.quantity}" onchange="updateQuantity(${index},this.value)">
             </div>
-            <button class="btn-danger" onclick="removeCard(${index})" style="width:100%;">🗑️ Remove</button>
+            <button class="btn-danger" onclick="removeCard(${index})">Remove</button>
         `;
         grid.appendChild(div);
     });
     stats.innerHTML = `Total Cards: <span>${totalCards}</span>`;
-    document.getElementById('card-count').innerHTML = `📊 Cards: <span>${totalCards}</span>`;
+    document.getElementById('card-count').innerHTML = `Cards: <span>${totalCards}</span>`;
 }
 
 function updateQuantity(index,val){

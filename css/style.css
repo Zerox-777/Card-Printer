@@ -1,327 +1,112 @@
-/* ============================================
-   GLOBAL STYLES - Cấu hình toàn cục
-   ============================================ */
-body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-}
-/* ============================================
-   PAGE LAYOUT - Bố cục trang
-   ============================================ */
-.page {
-    min-height: 100vh;
-}
- 
-/* ============================================
-   THEME VARIABLES
-   ============================================ */
+/* Design system: xem design.md */
 :root {
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --surface-2: #fdfdfd;
-    --border: #e0e0e0;
-    --text: #333333;
-    --text-muted: #6c757d;
-    --shadow: rgba(0, 0, 0, 0.05);
-    --sticky-bg: rgba(255, 255, 255, 0.9);
+    --bg: #F8FAFC; --surface: #FFFFFF; --border: #E2E8F0;
+    --text: #1E293B; --text-muted: #64748B; --pattern: rgba(100,116,139,.13);
+    --primary: linear-gradient(135deg, #00C9FF, #92FE9D);
+    --jp: linear-gradient(135deg, #FF4B2B, #FF416C);
+    --std: linear-gradient(135deg, #2193b0, #6dd5ed);
+    --shadow: 0 4px 6px -1px rgb(0 0 0/.1), 0 2px 4px -2px rgb(0 0 0/.1);
+    --shadow-hover: 0 12px 20px -4px rgb(0 0 0/.16), 0 4px 8px -4px rgb(0 0 0/.12);
+    --focus: 0 0 0 3px rgba(0,201,255,.2);
 }
-
 [data-theme="dark"] {
-    --bg: #1a1a2e;
-    --surface: #16213e;
-    --surface-2: #0f3460;
-    --border: #444;
-    --text: #e0e0e0;
-    --text-muted: #aaa;
-    --shadow: rgba(0, 0, 0, 0.3);
-    --sticky-bg: rgba(26, 26, 46, 0.95);
+    --bg: #0F172A; --surface: #1E293B; --border: #334155;
+    --text: #F1F5F9; --text-muted: #94A3B8; --pattern: rgba(148,163,184,.12);
 }
-
-#theme-toggle {
-    position: fixed;
-    top: 15px;
-    right: 20px;
-    z-index: 9999;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    font-size: 20px;
-    cursor: pointer;
-    box-shadow: 0 2px 8px var(--shadow);
-}
-
+* { box-sizing: border-box; }
 body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
-    background-color: var(--bg);
+    margin: 0; padding: 40px;
+    font: 16px/1.5 'Inter', sans-serif;
     color: var(--text);
-    transition: background-color 0.3s, color 0.3s;
+    background: radial-gradient(var(--pattern) 1px, transparent 1px) 0 0/24px 24px, var(--bg);
+    transition: background-color .2s ease-in-out, color .2s ease-in-out;
 }
+.page { min-height: calc(100vh - 80px); max-width: 1200px; margin: 0 auto; }
 
-/* ============================================
-   TYPOGRAPHY - Định dạng chữ
-   ============================================ */
+/* Tiêu đề */
 .gradient-title {
-    background: linear-gradient(90deg, #007bff, #00ff88);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-size: 3em;
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 20px;
+    width: fit-content; margin: 0 auto 24px;
+    font-size: 32px; font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(90deg, #007bff, #00ff88); background-clip: text; -webkit-background-clip: text;
+    color: transparent;
 }
-/* ============================================
-   STICKY CONTROLS - Thanh công cụ cố định
-   ============================================ */
+
+/* Nút bấm */
+button {
+    font: 500 14px/1.2 'Inter', sans-serif;
+    min-height: 44px; padding: 0 20px;
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer;
+    transition: all .2s ease-in-out;
+}
+button:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+button:focus-visible { outline: none; box-shadow: var(--focus), var(--shadow); border-color: #00C9FF; }
+.btn-jp, .btn-std, .btn-primary { border: 0; color: #fff; font-weight: 600; text-shadow: 0 1px 2px rgb(0 0 0/.35); }
+.btn-jp { background: var(--jp); }
+.btn-std { background: var(--std); }
+.btn-primary { background: var(--primary); color: #0F172A; text-shadow: none; }
+.btn-danger { color: #E11D48; }
+#theme-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 999;
+    width: 44px; padding: 0; border-radius: 50%; font-size: 18px;
+}
+
+/* Ô nhập */
+input[type="text"], input[type="number"] {
+    font: inherit; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    transition: all .2s ease-in-out;
+}
+input:focus { outline: none; border-color: #00C9FF; box-shadow: var(--focus); }
+
+/* Dashboard */
+.create-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 40px; }
+.create-actions button { min-height: 52px; padding: 0 32px; border-radius: 16px; }
+#empty-state { text-align: center; padding: 40px 0; }
+#empty-state svg { width: 200px; max-width: 100%; }
+#empty-state h2 { font-size: 24px; font-weight: 600; margin: 16px 0 4px; }
+#empty-state p { color: var(--text-muted); margin: 0; }
+#deck-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: 24px; }
+.deck-item, .card-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: var(--shadow);
+    transition: all .2s ease-in-out;
+}
+.deck-item { padding: 24px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.deck-item::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--std); }
+.deck-item.jp::before { background: var(--jp); }
+.deck-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.deck-item h3 { margin: 0 0 12px; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #fff; background: var(--std); text-shadow: 0 1px 2px rgb(0 0 0/.35); }
+.jp .badge { background: var(--jp); }
+.card-total { margin-left: 8px; font-size: 14px; color: var(--text-muted); }
+.deck-item .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+
+/* Editor */
+.editor-header { text-align: center; }
+.editor-header label { font-weight: 600; margin-right: 8px; }
+#deck-name-input { width: min(280px, 100%); }
+#deck-stats { color: var(--text-muted); }
+#deck-stats span, #card-count span { color: var(--text); font-weight: 700; }
 .sticky-controls {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px;
-    background: var(--sticky-bg);
-    backdrop-filter: blur(5px);
-    z-index: 100;
-    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px;
+    padding: 16px; border: 1px solid var(--border); border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(8px); box-shadow: var(--shadow);
 }
+.control-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.editor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px,100%), 1fr)); gap: 24px; padding: 24px 0; }
+.card-item { padding: 16px; text-align: center; }
+.card-item:hover { box-shadow: var(--shadow-hover); }
+.card-item img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 12px; }
+.quantity-control { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.quantity-control input { width: 72px; text-align: center; }
+.card-item button { width: 100%; }
 
-.sticky-controls button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 50px;
-    min-width: 150px;
-    padding: 0 25px;
-    font-size: 17px;
-    font-weight: 600;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background-color: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    box-sizing: border-box;
-    transition: all 0.2s ease;
-    margin: 0;
+@media (max-width: 600px) {
+    body { padding: 72px 16px 16px; }
+    .sticky-controls { position: static; }
 }
-
-.sticky-controls button:hover {
-    background-color: var(--surface-2);
-    border-color: var(--border);
-}
-/* ============================================
-   GRID LAYOUT - Lưới hiển thị
-   ============================================ */
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 20px;
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-#deck-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-    padding: 10px;
-}
-
-.editor-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    padding: 20px;
-}
-
-
-/* ============================================
-   CARD & ITEM STYLES - Định dạng thẻ
-   ============================================ */
-.card-item {
-    border: 1px solid var(--border);
-    padding: 10px;
-    background: var(--surface);
-    border-radius: 8px;
-    text-align: center;
-    color: var(--text);
-}
-
-.card-item img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin-bottom: 10px;
-}
-
-.editor-grid .card-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    text-align: center;
-    box-shadow: 0 2px 8px var(--shadow);
-    transition: transform 0.2s ease;
-}
-
-.editor-grid .card-item:hover {
-    filter: brightness(0.9);
-    transform: translateY(-1px);
-    box-shadow: 0 2px 5px var(--shadow);
-}
-
-.editor-grid .card-item img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin-bottom: 10px;
-}
-
-.deck-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 10px var(--shadow);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.deck-item:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 20px var(--shadow);
-    border-color: var(--border);
-}
-/* ============================================
-   QUANTITY CONTROL - Điều khiển số lượng
-   ============================================ */
-.quantity-control {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.quantity-control input,
-.card-item input[type="number"] {
-    width: 60px;
-    padding: 5px;
-    font-size: 16px;
-    text-align: center;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    background: var(--surface);
-    color: var(--text);
-}
-/* ============================================
-   BUTTONS - Nút bấm
-   ============================================ */
-.card-item button {
-    display: block;
-    width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    background-color: transparent;
-    color: #e74c3c;
-    border: 1px solid #e74c3c;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.card-item button:hover {
-    background-color: rgba(231, 76, 60, 0.1);
-}
-
-.btn-success {
-    background-color: var(--surface-2);
-    border: 2px solid var(--border) !important;
-}
-
-.deck-item .actions {
-    margin-top: 15px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.deck-item .actions button {
-    padding: 12px 5px;
-    font-size: 14px;
-    margin: 0;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 500;
-    box-sizing: border-box;
-    color: var(--text);
-}
-
-/* Print button border dày */
-.deck-item .actions button:nth-child(4) {
-    border: 2px solid var(--border);
-}
-
-.deck-item .actions button:hover {
-    background-color: var(--surface-2);
-    border-color: var(--border);
-}
-
-.actions button {
-    margin-left: 5px;
-    cursor: pointer;
-    padding: 2px 8px;
-}
-.btn-primary {
-    height: 50px;
-    min-width: 200px;
-    padding: 0 30px;
-    font-size: 18px;
-    font-weight: 700;
-    border-radius: 8px;
-    border: 2px solid var(--border);
-    background-color: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-    background-color: var(--surface-2);
-    color: var(--text);
-    transform: scale(1.05);
-}
-
-.deck-item h3 {
-    color: var(--text);
-}
-
-.deck-item span {
-    color: var(--text-muted);
-}
-
-#deck-stats {
-    font-size: 1.3em;
-    font-weight: 800;
-    color: var(--text);
-}
-
-#deck-stats span {
-    color: #007bff;
-    font-size: 1.4em;
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
